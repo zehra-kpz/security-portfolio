@@ -31,7 +31,7 @@ Lab'ın hedef olarak verdiği rastgele değer `8x0WzV` idi. Bu değer sırayla h
 '+UNION+SELECT+NULL,'8x0WzV',NULL--
 ```
 - `UNION SELECT` ile orijinal sorguya 3 kolonluk ikinci bir sorgu eklendi.
-- 1. ve 3. kolonlar `NULL` bırakıldı, 2. kolona ise test edilen string değer yerleştirildi.
+- 1 ve 3. kolonlar `NULL` bırakıldı, 2. kolona ise test edilen string değer yerleştirildi.
 - Hatasız dönüş ve değerin response'ta görünmesi, o kolonun veri tipinin string ile uyumlu olduğunu gösterdi.
 - `--` ile orijinal sorgunun geri kalanı (`AND released = 1`) yorum satırına alındı.
 
