@@ -10,13 +10,29 @@
 
 Kategori filtresi isteği Burp Suite ile yakalandı (`GET /filter?category=Lifestyle`). Arka plandaki sorgunun şuna benzediği varsayıldı:
 
+```sql
 SELECT * FROM products WHERE category = 'Lifestyle' AND released = 1
+```
 
-Önceki labda öğrenilen teknikle önce sorgunun döndürdüğü kolon sayısı ve bu kolonların veri tipi doğrulandı: `'+UNION+SELECT+NULL,NULL--` hatasız çalıştığı için 2 kolon olduğu, `'+UNION+SELECT+'abc','def'--` da hatasız çalıştığı için her iki kolonun da text kabul ettiği belirlendi. Lab açıklamasında veritabanında `username` ve `password` sütunlarına sahip ayrı bir `users` tablosu olduğu belirtildiği için bu tablo doğrudan sorgulandı.
+Önceki labda öğrenilen teknikle önce sorgunun döndürdüğü kolon sayısı ve bu kolonların veri tipi doğrulandı:
+
+```
+'+UNION+SELECT+NULL,NULL--
+```
+
+hatasız çalıştığı için 2 kolon olduğu belirlendi.
+
+```
+'+UNION+SELECT+'abc','def'--
+```
+
+da hatasız çalıştığı için her iki kolonun da text kabul ettiği doğrulandı. Lab açıklamasında veritabanında `username` ve `password` sütunlarına sahip ayrı bir `users` tablosu olduğu belirtildiği için bu tablo doğrudan sorgulandı.
 
 ## Payload
 
+```
 '+UNION+SELECT+username,password+FROM+users--
+```
 
 - `UNION SELECT` ile orijinal sorguya `users` tablosundan ikinci bir sorgu eklendi.
 - Kolon sayısı (2) ve veri tipleri (ikisi de text) önceki adımda zaten doğrulandığı için doğrudan `username` ve `password` sütunları seçildi.
